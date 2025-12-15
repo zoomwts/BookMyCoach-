@@ -1,0 +1,27 @@
+
+<!--base.html-->
+
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mon Site{% endblock %}</title>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="/">Accueil</a>
+        <a href="/liste-seances/">Liste des séances</a>
+    </nav>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+</body>
+</html>

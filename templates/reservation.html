@@ -1,0 +1,34 @@
+<!--reservation.html-->
+
+
+{% extends "base.html" %}
+{% block title %}Réservation{% endblock %}
+
+{% block content %}
+<h1>Réserver une séance</h1>
+
+<form method="post" action="/liste-seances/reservation/">
+    <label>Nom:</label>
+    <input type="text" name="nom" required> <br><br>
+    
+    <label>Prénom:</label> 
+    <input type="text" name="prenom" required> <br><br>
+    
+    <label>Email:</label> 
+    <input type="email" name="email" required> <br><br>
+    
+    <label>Numéro de téléphone:</label> 
+    <input type="tel" name="telephone" required> <br><br>
+    
+    <label>Choix du créneau:</label> 
+    <select name="creneau">
+        <option>Lundi 8h - Force</option>
+        <option>Mardi 8h - Brûle Graisse</option>
+        <option>Mercredi 8h - Détente Verticale</option>
+    </select> <br><br>
+    
+    <button type="submit">Réserver</button> <br><br>
+</form>
+
+<a href="/liste-seances/">Retour à la liste des séances</a>
+{% endblock %}

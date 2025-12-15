@@ -1,0 +1,20 @@
+<!--admin.html-->
+
+{% extends "base.html" %}
+{% block title %}
+Espace Coach
+{% endblock %}
+
+{% block content %}
+<h1>Les réservations</h1>
+<ul>
+{% for dic in reservations %}
+    <li> {{dic.prenom}}<br>
+         {{dic.nom}}<br> 
+         {{dic.email}}<br>
+         {{dic.telephone}}<br>
+         {{dic.creneau}}<br><br>
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}

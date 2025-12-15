@@ -1,0 +1,23 @@
+[
+ {
+  "id": "1",
+  "jour": "Lundi",
+   "heure": "08h00",
+   "type": "Force",
+   "coach": "Coach Zoom"
+ },
+ {
+  "id": "2",
+  "jour": "Mardi",
+  "heure": "08h00",
+  "type": "Brûle Graisse",
+  "coach": "Coach M.0"
+ },
+ {
+  "id": "3",
+  "jour": "Mercredi",
+  "heure": "08h00",
+  "type": "Détente Vertical",
+  "coach": "Coach Zo Roh"
+ }
+]

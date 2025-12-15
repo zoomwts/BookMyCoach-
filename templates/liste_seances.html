@@ -1,0 +1,29 @@
+<!--liste_seances.html-->
+
+{% extends "base.html" %}
+
+{% block title%}
+Liste des séances
+{% endblock %}
+
+{% block content %}   
+<h1>Les séance dispo</h1>
+    <ul>
+        <li>
+            lundi 8h-Force-Coach Zoom
+            <a href="/liste-seances/details-force">Voir Détails</a>
+        </li>
+        
+        <li>
+            mardi 8h-Brule graisse-Coach M.0
+            <a href="/liste-seances/details-brule-graisse">Voir Détails</a>
+        </li>
+        
+        <li>
+            mercredi 8h-Détente Vertical-Coach Zo Roh
+            <a href="/liste-seances/details-detente-vertical">Voir Détails</a>
+        </li>
+    </ul>
+<a href="/liste-seances/reservation/">Réserver une séance</a>
+
+{% endblock %}
