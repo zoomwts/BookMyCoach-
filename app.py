@@ -1,6 +1,6 @@
 #app.py
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, make_response, redirect, url_for
 import json
 
 
@@ -28,6 +28,9 @@ def details_detente_vertical():
 
 @app.route("/admin/")
 def admin():
+    admin_cookie = request.cookies.get("admin")
+    if admin_cookie != "1":
+        return redirect(url_for("accesadmin"))
     with open("reservations.json", "r", encoding="utf-8") as f:
         reservations=json.load(f)
     return render_template("admin.html",reservations=reservations )
@@ -62,6 +65,19 @@ def reservation():
         return f"Merci {prenom} {nom}, votre réservation pour {creneau} a été prise en compte !"
     
     return render_template("reservation.html")
+
+@app.route("/login/", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        password = request.form["password"]
+        if password == "monmotdepasse":
+            with open("reservations.json", "r", encoding="utf-8") as f:
+                reservations = json.load(f)
+            resp = make_response(render_template("admin.html", reservations=reservations))            
+            resp.set_cookie("admin", "1")
+            return resp
+        else: return render_template("login.html", erreur="Le mot de passe saisi est incorrect")
+    return render_template("login.html")
 
 if __name__== "__main__":
     app.run(debug=True)
